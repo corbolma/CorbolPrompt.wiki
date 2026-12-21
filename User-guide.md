@@ -40,6 +40,7 @@ It is a real terminal, like Windows Terminal: the shells run in the Windows virt
 | Text size | **Ctrl++ / Ctrl+- / Ctrl+0** or Ctrl+wheel; also from the ⋯ menu |
 | Clear the history | right click → *Clear the screen history* |
 | Find text | **Ctrl+Shift+F** (see below) |
+| Save the tab's conversation | **Ctrl+Shift+S**, right click (also on the tab itself) or **⋯ → Save the conversation...** (see below) |
 | Print | **🖨** button, right click or **⋯ → Print...** (see below) |
 | Open an address or a file | **Ctrl+click** (see below) |
 
@@ -51,8 +52,23 @@ The **🔍 Find** button in the top bar, **Ctrl+Shift+F** (or right click → *F
 - **Aa** matches case.
 - **Esc** or **✕** closes the bar. The search follows the active tab and updates with new output.
 
+### Moving the cursor with the mouse
+A **click** in the text you are typing moves the cursor there, even when the command wraps over several lines. A click past the end goes to the end, one on the prompt to the beginning. It works in PowerShell, Command Prompt, Git Bash and WSL, Lisp, WebLince and Claude Code's input box. Dragging still selects, and a double click selects a word. On output already written, or while a command is running, a click moves nothing. Programs that use the mouse themselves (full-screen Claude Code, `vim` with `mouse=a`, `htop`) receive the click.
+
 ### Printing
 The **🖨** button in the top bar, right click → *Print...* or **⋯ → Print...** prints the **selected text**, if any, otherwise **the whole text of the tab** (including the history further up). First you choose the printer in the Windows dialog (also *Microsoft Print to PDF* to make a PDF). The text is fixed-width and lines that are too long wrap; each page has the tab name and the date at the top and the page number at the bottom.
+
+### Saving the conversation
+**Ctrl+Shift+S**, right click in the terminal or on the tab itself → *Save the conversation...*, or **⋯ → Save the conversation...** puts the whole tab in a file, which then opens by itself:
+- **Web page** (`.html`): real tables, lists, headings, code and colors. It opens in the browser, where you can print it, save it as PDF and copy the tables into CorbolCalc or Excel.
+- **Markdown** (`.md`): the text of the answers as it was written, tables included. It opens in CorbolPad, if installed.
+
+The file contains:
+- the tab's **Claude Code** conversations: your questions and the complete answers, including what is no longer on screen. They are read from the files Claude Code keeps on the PC, so the tables are the original ones, not those cut to the window width. Reasoning and tool output are left out;
+- the conversation with the **assistant** in the panel, from its start or from the last click on *New chat*;
+- the **terminal screen** with its colors (always in the web page; in Markdown only when there is no Claude Code).
+
+For Claude Code, the app finds the conversation open at that moment and the closed ones whose `claude --resume` line with the code is still on screen. For the others, and for Claude Code inside WSL, you get what is on screen. The file contains everything that was written, including personal data: check it before sending it to anyone.
 
 ### Clickable links and paths
 Hovering a **web address** (`https://...`, `www....`) or a **path** that exists (`C:\folder\file.txt`, a quoted path even with spaces, or the name of a file or folder in the current folder, for example in a `dir` listing) underlines it; **Ctrl+click** opens it:
@@ -129,7 +145,7 @@ Type `matrix` at the prompt and press Enter: the command does not go to the shel
 **⋯ → Matrix screen saver** starts the same rain on all the visible tabs after **2, 5, 10, 15 or 30 minutes** without keyboard or mouse (on the whole PC, not only in CorbolPrompt). Moving the mouse or pressing a key stops it, and the key does not reach the shell. It starts **Off**.
 
 ## The terminal's right-click menu
-*Open*, *Copy link*, *Show in File Explorer* (on a link), *Explain this command's error* (on a failed command), *Copy the command*, *Copy the command's output*, *⊞ Open the output as a table* (on a command), *What this command changed...* (on a command that changed files), *Copy*, *Paste*, *Select all*, *Add to favorites...* (with text selected), *Find in text...*, *Print...*, *Explain the selection / the screen with the assistant*, *Ask the assistant...*, *Clear the screen history*.
+*Open*, *Copy link*, *Show in File Explorer* (on a link), *Explain this command's error* (on a failed command), *Copy the command*, *Copy the command's output*, *⊞ Open the output as a table* (on a command), *What this command changed...* (on a command that changed files), *Copy*, *Paste*, *Select all*, *Add to favorites...* (with text selected), *Find in text...*, *Print...*, *Save the conversation...*, *Explain the selection / the screen with the assistant*, *Ask the assistant...*, *Clear the screen history*.
 
 ## The assistant
 *What you can ask, with examples, and the AI commands in Lisp: see [[AI assistant|AI-assistant]].*
@@ -191,11 +207,37 @@ At the `weblince>` prompt you type:
 | `api [n]` | the data sources: the addresses the page's JavaScript calls; `api n` opens one |
 | `extract <what>` | the Lisp AI writes and tries the code that takes what you ask from the page, and gives it as a table in the Lisp tab |
 | `summary`, `ask ...`, `translate [language]`, `commands` | the assistant on the page (see below) |
+| `newspaper`, `feeds` | today's news chosen for you; the list of sources (see below) |
 | `agent ...` | the AI browses on its own for a task (see below) |
 | `out [n]` | opens the page (or link n) in the Windows browser |
 | `help`, `clear`, `exit` | help, clears the screen, closes the tab |
 
 **PgUp**, **PgDn** and **space** scroll the page; **Ctrl+C** stops the download; **↑ ↓** bring back the lines you typed. By default WebLince shows **only the main content** of the page (without menus, sidebars and footers) and says so at the top: `t` shows everything. Data tables become aligned columns; under those with at least 3 rows there is the **⊞** reminder, and `tab n` opens them as a grid you can sort, filter, copy to Excel or send to Lisp. For pages built by JavaScript see below; `out` still opens the page in the Windows browser. In the other tabs, right-click a link → **Open in WebLince**.
+
+### The newspaper
+`newspaper` collects today's news from **the sources you chose** and the assistant's AI chooses at most 12 stories for your tastes: the most important on the **front page**, the others in their sections. WebLince then opens only the chosen articles and the AI writes a summary of a few lines; titles and summaries are in your language. If several sources report the same event, the story appears once, with links to the others after “also:”. Open a story with its number and go back to the newspaper with `b`.
+- `newspaper tastes` says what interests you; to change it, write it in your own words: `newspaper tastes mostly astronomy and retrocomputing, no football`. The text is in the file `giornale-gusti.txt`.
+- `newspaper only artificial intelligence` makes an edition on any topic.
+- `newspaper only hardware`, when it is the name of a section, shows it whole, without the AI.
+- `newspaper all` shows the news of all sections, without the AI, at most 6 per source.
+- `r` reads the sources again and makes the edition again, replacing today's. Otherwise it stays the same for the day, even if you close the app, as long as you do not change tastes or sources.
+- `out` opens the edition in the Windows browser, laid out like a newspaper.
+- `newspaper yesterday` opens yesterday's edition again; `newspaper archive` lists all those made and `newspaper archive 3` opens the third. They are HTML files in the `giornale` folder: to remove one, just delete the file.
+
+**Ready every day.** From the menu **⋯ → Newspaper → Prepare it by itself every day**, CorbolPrompt makes the edition by itself the first time it is open in the day (from 5 am on), while you work; this also holds if you leave it open overnight. When it is ready, a Windows notification shows the front page titles: a click opens the newspaper. It starts off, because it uses two requests a day even if you then do not read it. If the assistant fails it tries again later, at most 3 times a day. **⋯ → Newspaper → Open today's newspaper** opens it in a WebLince tab, and makes it if it is not there yet.
+
+A story may be marked **article not read**: the page did not open or is behind a paywall, and the text comes only from the source's summary.
+
+Each edition uses **two requests** to the assistant: for the choice it receives your tastes and the list of titles and summaries, for the summaries the text of the chosen articles. For the choice, the AI answers with the numbers of the stories: addresses, sources and times are put there by WebLince, so it cannot invent them. It does write the translated titles and the summaries, though, and can make mistakes: for the details, trust the article. If the assistant is off or fails, you see all the news.
+
+In `newspaper all` and in the sections, the same story (same address or same title) in several sources appears once, with all the names.
+
+The sections at the start are computing and programming, hardware, astronomy, mathematics and world news. To change them:
+- `feeds` lists the sources with their number;
+- `feeds add www.site.com Astronomy` adds one: the site's address is enough, if it declares its feed (RSS or Atom);
+- `feeds remove 3` removes number 3.
+
+The list is the file `%APPDATA%\CorbolPrompt\giornale.txt`, which you can edit by hand: one source per line, `name | feed address | days`. **Days** says how far back to look: 1 for sources that publish a lot, 3 or 7 for science magazines, which would otherwise be almost always empty.
 
 ### The assistant on the page
 With a WebLince tab active the assistant sees **the page** (text and links, up to 40,000 characters) instead of the lines on screen. You can ask in the panel, or from the prompt:
@@ -257,6 +299,7 @@ The menu stays open while you move the mouse: it closes when you choose an item,
 | Larger / Smaller / Normal text | terminal text size |
 | Find in text... | the search bar |
 | Print... | prints the selection or the whole text of the tab |
+| Save the conversation... | the tab as a web page or a Markdown file, see [Saving the conversation](#saving-the-conversation) |
 | Show all tabs side by side, Type in all tiled tabs | see [Tabs side by side](#tabs-side-by-side) |
 | Language | changes right away, without closing the tabs |
 | Suggest favorites below the terminal | shows or hides the favorites bar |
@@ -284,6 +327,8 @@ The menu stays open while you move the mouse: it closes when you choose an item,
 | Ctrl+Shift+↑ / ↓ | previous / next command |
 | Ctrl+Shift+Z | files changed by the last command, with Undo |
 | Ctrl+Shift+D | the last command's output as a table |
+| Ctrl+Shift+S | save the tab's conversation |
+| Click in the text you are typing | moves the cursor there |
 | Ctrl+click | open the address or path under the mouse |
 | Ctrl+F1 | this guide |
 | Shift+PgUp / PgDn | scroll the screen history |
@@ -298,6 +343,9 @@ In `%APPDATA%\CorbolPrompt`:
 |---|---|
 | `settings.txt` | settings (including the assistant's; keys are encrypted) |
 | `session.txt` | the tabs to reopen |
+| `giornale.txt` | the sources of WebLince's newspaper |
+| `giornale\` | the archive of the newspaper's editions |
+| `giornale-gusti.txt` | what interests you, for choosing the news |
 | `favorites.json` | favorites |
 | `lisp-history.txt` | the Lisp tab history |
 | `init.lisp` | if you create it, it is loaded when each Lisp tab opens |

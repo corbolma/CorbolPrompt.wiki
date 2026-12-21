@@ -40,6 +40,7 @@ Con le schede affiancate compare il pulsante **⇶** (anche **Ctrl+Maiusc+B** o 
 | Dimensione del carattere | **Ctrl++ / Ctrl+- / Ctrl+0** o Ctrl+rotellina; anche dal menu ⋯ |
 | Cancellare la cronologia | tasto destro → *Cancella la cronologia dello schermo* |
 | Cercare nel testo | **Ctrl+Maiusc+F** (vedi sotto) |
+| Salvare la conversazione della scheda | **Ctrl+Maiusc+S**, tasto destro (anche sulla linguetta) o **⋯ → Salva la conversazione...** (vedi sotto) |
 | Stampare | pulsante **🖨**, tasto destro o **⋯ → Stampa...** (vedi sotto) |
 | Aprire un indirizzo o un file | **Ctrl+clic** (vedi sotto) |
 
@@ -51,8 +52,23 @@ Il pulsante **🔍 Cerca** nella barra in alto, **Ctrl+Maiusc+F** (o tasto destr
 - **Aa** distingue maiuscole e minuscole.
 - **Esc** o **✕** chiude la barra. La ricerca segue la scheda attiva e si aggiorna con l'output nuovo.
 
+### Spostare il cursore con il mouse
+Un **clic** nel testo che stai scrivendo porta il cursore in quel punto, anche se il comando va a capo su più righe. Un clic oltre la fine lo porta in fondo, uno sul prompt all'inizio. Funziona in PowerShell, nel Prompt dei comandi, in Git Bash e WSL, nel Lisp, in WebLince e nella casella di Claude Code. Trascinare continua a selezionare, il doppio clic seleziona una parola. Sull'output già scritto e mentre un comando lavora il clic non sposta niente. I programmi che usano il mouse da soli (Claude Code a schermo intero, `vim` con `mouse=a`, `htop`) ricevono il clic.
+
 ### Stampare
 Il pulsante **🖨** nella barra in alto, tasto destro → *Stampa...* o **⋯ → Stampa...** stampa il **testo selezionato**, se c'è, altrimenti **tutto il testo della scheda** (anche la cronologia più in alto). Prima si sceglie la stampante nella finestra di Windows (anche *Microsoft Print to PDF* per farne un PDF). Il testo è a larghezza fissa e le righe troppo lunghe vanno a capo; in cima a ogni pagina ci sono il nome della scheda e la data, in fondo il numero di pagina.
+
+### Salvare la conversazione
+**Ctrl+Maiusc+S**, tasto destro nel terminale o sulla linguetta della scheda → *Salva la conversazione...*, oppure **⋯ → Salva la conversazione...** mette tutta la scheda in un file, che poi si apre da solo:
+- **Pagina web** (`.html`): tabelle vere, elenchi, titoli, codice e colori. Si apre nel browser; da lì si stampa, si salva in PDF e le tabelle si copiano in CorbolCalc o in Excel.
+- **Markdown** (`.md`): il testo delle risposte com'è stato scritto, tabelle comprese. Si apre in CorbolPad, se c'è.
+
+Nel file ci sono:
+- le conversazioni di **Claude Code** della scheda: le tue domande e le risposte complete, anche la parte che non è più sullo schermo. Si leggono dai file che Claude Code tiene sul PC, quindi le tabelle sono quelle originali e non quelle tagliate dalla larghezza della finestra. Ragionamenti e uscite degli strumenti non ci sono;
+- la conversazione con l'**assistente** del pannello, da quando è cominciata o dall'ultimo clic su *Nuova chat*;
+- lo **schermo del terminale** con i suoi colori (nella pagina web sempre; nel Markdown solo se non c'è Claude Code).
+
+Di Claude Code si trovano la conversazione aperta in quel momento e quelle già chiuse di cui si vede ancora sullo schermo `claude --resume` con il codice. Per le altre, e per Claude Code dentro WSL, resta quello che c'è sullo schermo. Il file contiene tutto quello che è stato scritto, anche dati personali: guardalo prima di mandarlo a qualcuno.
 
 ### Link e percorsi cliccabili
 Passando col mouse su un **indirizzo web** (`https://...`, `www....`) o su un **percorso** che esiste (`C:\cartella\file.txt`, un percorso tra virgolette anche con spazi, o il nome di un file o di una cartella della cartella corrente, per esempio nell'elenco di `dir`) questo si sottolinea; **Ctrl+clic** lo apre:
@@ -129,7 +145,7 @@ Scrivi `matrix` al prompt e premi Invio: il comando non va alla shell, la riga s
 **⋯ → Salvaschermo Matrix** fa partire la stessa pioggia su tutte le schede visibili dopo **2, 5, 10, 15 o 30 minuti** senza tastiera né mouse (in tutto il PC, non solo in CorbolPrompt). Si ferma muovendo il mouse o con un tasto, che non arriva alla shell. All'inizio è **Disattivato**.
 
 ### Il menu del tasto destro sul terminale
-*Apri*, *Copia il link*, *Mostra in Esplora file* (su un link), *Spiega l'errore di questo comando* (su un comando fallito), *Copia il comando*, *Copia l'output del comando*, *⊞ Apri l'output come tabella* (su un comando), *Cosa ha cambiato questo comando...* (su un comando che ha cambiato dei file), *Copia*, *Incolla*, *Seleziona tutto*, *Aggiungi ai preferiti...* (con del testo selezionato), *Cerca nel testo...*, *Stampa...*, *Spiega la selezione / lo schermo con l'assistente*, *Chiedi all'assistente...*, *Cancella la cronologia dello schermo*.
+*Apri*, *Copia il link*, *Mostra in Esplora file* (su un link), *Spiega l'errore di questo comando* (su un comando fallito), *Copia il comando*, *Copia l'output del comando*, *⊞ Apri l'output come tabella* (su un comando), *Cosa ha cambiato questo comando...* (su un comando che ha cambiato dei file), *Copia*, *Incolla*, *Seleziona tutto*, *Aggiungi ai preferiti...* (con del testo selezionato), *Cerca nel testo...*, *Stampa...*, *Salva la conversazione...*, *Spiega la selezione / lo schermo con l'assistente*, *Chiedi all'assistente...*, *Cancella la cronologia dello schermo*.
 
 ## L'assistente
 *Cosa si può chiedere, con esempi, e i comandi dell'IA nel Lisp: vedi [[Assistente IA|Assistente-IA]].*
@@ -191,11 +207,37 @@ Al prompt `weblince>` si scrive:
 | `api [n]` | le sorgenti dei dati: gli indirizzi che il JavaScript della pagina chiama; `api n` ne apre una |
 | `estrai <cosa>` | l'IA del Lisp scrive e prova il codice che prende dalla pagina quello che chiedi, e lo dà come tabella nella scheda Lisp |
 | `riassumi`, `chiedi ...`, `traduci [lingua]`, `comandi` | l'assistente sulla pagina (vedi sotto) |
+| `giornale`, `testate` | le notizie di oggi scelte per te; l'elenco delle testate (vedi sotto) |
 | `agente ...` | l'IA naviga da sola per un compito (vedi sotto) |
 | `fuori [n]` | apre la pagina (o il link n) nel browser di Windows |
 | `aiuto`, `pulisci`, `esci` | l'aiuto, pulisce lo schermo, chiude la scheda |
 
 **PagSu**, **PagGiù** e **spazio** scorrono la pagina; **Ctrl+C** interrompe lo scaricamento; **↑ ↓** riprendono le righe scritte. Di serie WebLince mostra **solo il contenuto principale** della pagina (senza menu, barre laterali e piè di pagina) e lo dice in cima: `t` mostra tutto. Le tabelle di dati diventano colonne allineate; sotto quelle con almeno 3 righe c'è il promemoria **⊞**, e `tab n` le apre come griglia da ordinare, filtrare, copiare in Excel o mandare al Lisp. Per le pagine fatte in JavaScript vedi sotto; `fuori` apre comunque la pagina nel browser di Windows. Nelle altre schede, tasto destro su un link → **Apri in WebLince**.
+
+### Il giornale
+`giornale` raccoglie le notizie di oggi dalle **testate che hai scelto** e l'IA dell'assistente ne sceglie al massimo 12 secondo i tuoi gusti: le più importanti in **prima pagina**, le altre nelle loro sezioni. WebLince apre poi solo gli articoli scelti e l'IA ne scrive un riassunto di poche righe; titoli e riassunti sono nella tua lingua. Se più testate parlano dello stesso fatto, la notizia compare una volta sola e accanto ad «anche:» ci sono i link alle altre. Si apre una notizia con il suo numero e si torna al giornale con `i`.
+- `giornale gusti` dice cosa ti interessa; per cambiarlo scrivilo con parole tue: `giornale gusti soprattutto astronomia e retrocomputer, niente calcio`. Il testo è nel file `giornale-gusti.txt`.
+- `giornale solo intelligenza artificiale` fa un'edizione su un argomento qualunque.
+- `giornale solo hardware`, se è il nome di una sezione, la mostra intera, senza IA.
+- `giornale tutto` mostra le notizie di tutte le sezioni, senza IA, al massimo 6 per testata.
+- `r` rilegge le testate e rifà l'edizione, al posto di quella di oggi. Altrimenti resta la stessa per la giornata, anche se chiudi l'app, finché non cambi gusti o testate.
+- `fuori` apre l'edizione nel browser di Windows, impaginata come un quotidiano.
+- `giornale ieri` riapre l'edizione di ieri; `giornale archivio` elenca tutte quelle fatte e `giornale archivio 3` apre la terza. Sono file HTML nella cartella `giornale`: per toglierne una basta cancellare il file.
+
+**Già pronto ogni giorno.** Dal menu **⋯ → Giornale → Preparalo da solo ogni giorno** CorbolPrompt fa l'edizione da solo, la prima volta che è aperto nella giornata (dalle 5 in poi), mentre tu lavori; vale anche se lo lasci aperto la notte. Quando è pronta, una notifica di Windows mostra i titoli della prima pagina: un clic apre il giornale. All'inizio è spento, perché usa due richieste al giorno anche se poi non lo leggi. Se l'assistente dà errore ci riprova più tardi, al massimo 3 volte al giorno. **⋯ → Giornale → Apri il giornale di oggi** lo apre in una scheda WebLince, e se non c'è ancora lo fa.
+
+Accanto a una notizia può esserci **articolo non letto**: la pagina non si è aperta o è a pagamento, e il testo viene solo dal sommario della testata.
+
+Ogni edizione usa **due richieste** all'assistente: per la scelta gli arrivano i tuoi gusti e l'elenco di titoli e sommari, per i riassunti il testo degli articoli scelti. Per la scelta l'IA risponde con i numeri delle notizie: indirizzi, testate e ore li mette WebLince, quindi non può inventarli. I titoli tradotti e i riassunti però li scrive lei e può sbagliare: per i particolari fa fede l'articolo. Se l'assistente è spento o dà errore, si vedono tutte le notizie.
+
+In `giornale tutto` e nelle sezioni la stessa notizia (stesso indirizzo o stesso titolo) in più testate compare una volta sola, con tutti i nomi.
+
+All'inizio le sezioni sono informatica e programmazione, hardware, astronomia, matematica e attualità. Per cambiarle:
+- `testate` elenca le testate con il loro numero;
+- `testate aggiungi www.sito.it Astronomia` ne aggiunge una: basta l'indirizzo del sito, se dichiara il suo feed (RSS o Atom);
+- `testate togli 3` toglie la numero 3.
+
+L'elenco è il file `%APPDATA%\CorbolPrompt\giornale.txt`, che si può modificare a mano: una testata per riga, `nome | indirizzo del feed | giorni`. I **giorni** dicono quanto indietro guardare: 1 per chi pubblica molto, 3 o 7 per le riviste di scienza, che altrimenti sarebbero quasi sempre vuote.
 
 ### L'assistente sulla pagina
 Con una scheda WebLince attiva l'assistente vede **la pagina** (testo e link, fino a 40.000 caratteri) invece delle righe dello schermo. Si può chiedere nel pannello, o dal prompt:
@@ -257,6 +299,7 @@ Il menu resta aperto mentre sposti il mouse: si chiude scegliendo una voce, clic
 | Carattere più grande / più piccolo / normale | dimensione del testo del terminale |
 | Cerca nel testo... | la barra di ricerca |
 | Stampa... | stampa la selezione o tutto il testo della scheda |
+| Salva la conversazione... | la scheda in una pagina web o in un file Markdown, vedi [Salvare la conversazione](#salvare-la-conversazione) |
 | Affianca tutte le schede, Scrivi in tutte le schede affiancate | vedi [Schede affiancate](#schede-affiancate) |
 | Lingua | cambia subito, senza chiudere le schede |
 | Suggerisci i preferiti sotto il terminale | mostra o nasconde la barra dei preferiti |
@@ -284,6 +327,8 @@ Il menu resta aperto mentre sposti il mouse: si chiude scegliendo una voce, clic
 | Ctrl+Maiusc+↑ / ↓ | comando precedente / successivo |
 | Ctrl+Maiusc+Z | file cambiati dall'ultimo comando, con Annulla |
 | Ctrl+Maiusc+D | l'output dell'ultimo comando come tabella |
+| Ctrl+Maiusc+S | salva la conversazione della scheda |
+| Clic nel testo che stai scrivendo | sposta lì il cursore |
 | Ctrl+clic | apre l'indirizzo o il percorso sotto il mouse |
 | Ctrl+F1 | questa guida |
 | Maiusc+PagSu / PagGiù | scorre la cronologia dello schermo |
@@ -298,6 +343,9 @@ In `%APPDATA%\CorbolPrompt`:
 |---|---|
 | `settings.txt` | impostazioni (anche quelle dell'assistente; le chiavi sono cifrate) |
 | `session.txt` | le schede da riaprire |
+| `giornale.txt` | le testate del giornale di WebLince |
+| `giornale\` | l'archivio delle edizioni del giornale |
+| `giornale-gusti.txt` | cosa ti interessa, per la scelta delle notizie |
 | `favorites.json` | i preferiti |
 | `lisp-history.txt` | la cronologia della scheda Lisp |
 | `init.lisp` | se lo crei, viene caricato all'apertura di ogni scheda Lisp |
